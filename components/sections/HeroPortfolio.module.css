@@ -140,9 +140,11 @@
 
 .preview strong { font-size: max(.95rem, 1.64cqw); }
 .preview span:not(.arrow) {
+  max-width: 48%;
   margin-top: .55cqw;
   color: #e0e1dc;
   font-size: max(.75rem, 1.13cqw);
+  text-wrap: balance;
 }
 
 .arrow {
@@ -219,5 +221,4 @@
   .preview strong { position: relative; z-index: 1; font-size: 3.32cqw; white-space: nowrap; }
   .preview span { display: none; }
   .preview img { left: 2%; top: -1%; width: 96%; }
-  .preview:first-child img { top: 13%; }
 }
