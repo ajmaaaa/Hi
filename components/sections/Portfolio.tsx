@@ -112,9 +112,17 @@ function ProjectPreview({ project }: { project: Project }) {
         <div className={styles.comic}>
           <img className={styles.screen} src="/projects/scretor/reader.webp" loading="lazy" alt="Scretor displaying a translation over a Korean comic" width="720" height="1605" />
           <div className={styles.sourceBubble}>
+            <svg aria-hidden="true" className={styles.balloonOutline} viewBox="0 0 100 62">
+              <path vectorEffect="non-scaling-stroke" d="M99 31C99 14.4 77 1 50 1S1 14.4 1 31s22 30 49 30c7 0 13.5-.9 19.5-2.5 5.2 4.5 11.5 7.2 19.5 8.5-4.9-4.2-8.1-8.4-9.5-12.2C91.4 49.3 99 40.7 99 31Z" />
+            </svg>
             <img src="/projects/scretor/korean.webp" width="288" height="94" lang="ko" alt="그리고 오직 나만이 살아남았다." loading="lazy" />
           </div>
-          <div className={styles.translationBubble}>And I was the only one who survived.</div>
+          <div className={styles.translationBubble}>
+            <svg aria-hidden="true" className={styles.balloonOutline} viewBox="0 0 100 71.43">
+              <path vectorEffect="non-scaling-stroke" d="M1 35.7c0-10.1 6.1-19.1 15.9-25.4-2.9-5.2-4.8-11.7-5.6-18.7C17.3-2.7 23 1.4 30.8 3.8 36.7 2 43.2 1 50 1c27.1 0 49 15.6 49 34.7S77.1 70.4 50 70.4 1 54.8 1 35.7Z" />
+            </svg>
+            And I was the only one who survived.
+          </div>
         </div>
       )
     case 'aerocity':

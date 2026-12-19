@@ -233,11 +233,21 @@
   display: grid;
   place-items: center;
   position: absolute;
-  background: var(--paper);
+  isolation: isolate;
   color: #0b201f;
-  border: max(2px, .26cqw) solid currentColor;
-  border-radius: 50%;
-  box-shadow: .25cqw .5cqw currentColor;
+}
+.balloonOutline {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--paper);
+  stroke: currentColor;
+  stroke-width: max(2px, .24cqw);
+  stroke-linejoin: round;
+  filter: drop-shadow(.25cqw .45cqw currentColor);
 }
 .sourceBubble {
   width: 34%;
@@ -263,17 +273,6 @@
   line-height: 1.06;
   text-wrap: balance;
 }
-.sourceBubble::after, .translationBubble::after {
-  content: '';
-  position: absolute;
-  width: 18%;
-  height: 20%;
-  background: var(--paper);
-  border: inherit;
-  border-width: 0 max(2px, .26cqw) max(2px, .26cqw) 0;
-}
-.sourceBubble::after { bottom: -12%; right: 27%; transform: skew(39deg, 16deg); }
-.translationBubble::after { top: -8%; left: 18%; transform: rotate(180deg) skew(34deg, 10deg); }
 
 .tourism {
   grid-template-columns: minmax(0, 58fr) minmax(0, 37fr);
