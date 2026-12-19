@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <defs>
+    
+    <linearGradient id="badanGrad" x1="0.22" y1="0" x2="0.58" y2="1">
+      <stop offset="0%" stop-color="#4CE0FF"/>
+      <stop offset="52%" stop-color="#28A4F8"/>
+      <stop offset="100%" stop-color="#187CE2"/>
+    </linearGradient>
+    <linearGradient id="perutGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2FBFF"/>
+      <stop offset="100%" stop-color="#CBEFFF"/>
+    </linearGradient>
+    <linearGradient id="togaPapan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#323744"/>
+      <stop offset="100%" stop-color="#20242D"/>
+    </linearGradient>
+    <linearGradient id="togaKubah" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#282C36"/>
+      <stop offset="100%" stop-color="#1A1D24"/>
+    </linearGradient>
+    <linearGradient id="emasGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF099"/>
+      <stop offset="45%" stop-color="#FFC94D"/>
+      <stop offset="100%" stop-color="#D9820B"/>
+    </linearGradient>
+    <linearGradient id="paruhGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFDE6A"/>
+      <stop offset="55%" stop-color="#FFA822"/>
+      <stop offset="100%" stop-color="#D96B0C"/>
+    </linearGradient>
+    <linearGradient id="grad_front_L1" gradientUnits="userSpaceOnUse" x1="98.0" y1="194.0" x2="50.0" y2="298.0">
+      <stop offset="0%" stop-color="#228BE6"/>
+      <stop offset="55%" stop-color="#176DC2"/>
+      <stop offset="100%" stop-color="#0E4F98"/>
+    </linearGradient>
+    <linearGradient id="grad_front_R1" gradientUnits="userSpaceOnUse" x1="302.0" y1="194.0" x2="350.0" y2="298.0">
+      <stop offset="0%" stop-color="#228BE6"/>
+      <stop offset="55%" stop-color="#176DC2"/>
+      <stop offset="100%" stop-color="#0E4F98"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="200" cy="358" rx="106" ry="12" fill="#17313F" opacity="0.08"/>
+  
+        <g>
+          <path d="M 108.0 176.0 C 86.0 180.0, 62.0 194.0, 50.0 226.0 C 40.0 252.0, 52.0 282.0, 76.0 294.0 C 94.0 302.0, 116.0 302.0, 138.0 298.0 C 152.0 296.0, 152.0 284.0, 134.0 283.0 C 150.0 281.0, 150.0 269.0, 132.0 269.0 C 145.0 266.0, 144.0 255.0, 126.0 256.0 C 106.0 252.0, 92.0 240.0, 84.8 226.0 L 108.0 176.0 Z" fill="url(#grad_front_L1)"/>
+          <path d="M 102.0 180.0 C 80.0 188.0, 60.0 206.0, 54.0 234.0 C 50.0 252.0, 60.0 266.0, 74.0 264.0 C 70.0 252.0, 84.0 256.0, 94.0 246.0 C 88.0 236.0, 86.0 228.0, 84.8 226.0 Z" fill="#5CC8FF" opacity="0.34"/>
+          <path d="M 292.0 176.0 C 314.0 180.0, 338.0 194.0, 350.0 226.0 C 360.0 252.0, 348.0 282.0, 324.0 294.0 C 306.0 302.0, 284.0 302.0, 262.0 298.0 C 248.0 296.0, 248.0 284.0, 266.0 283.0 C 250.0 281.0, 250.0 269.0, 268.0 269.0 C 255.0 266.0, 256.0 255.0, 274.0 256.0 C 294.0 252.0, 308.0 240.0, 315.2 226.0 L 292.0 176.0 Z" fill="url(#grad_front_R1)"/>
+          <path d="M 298.0 180.0 C 320.0 188.0, 340.0 206.0, 346.0 234.0 C 350.0 252.0, 340.0 266.0, 326.0 264.0 C 330.0 252.0, 316.0 256.0, 306.0 246.0 C 312.0 236.0, 314.0 228.0, 315.2 226.0 Z" fill="#5CC8FF" opacity="0.34"/>
+        </g>
+  
+      <!-- Badan & Kepala Burung Hantu -->
+      <g transform="translate(0, 0)">
+        <!-- Jambul telinga burung hantu (ear tufts) -->
+        <g class="" style="transform-origin: 200px 84px">
+          <path d="M 122 106 C 92 84, 72 64, 82 54 C 96 50, 124 68, 146 84 Z" fill="url(#badanGrad)"/>
+          <path d="M 90 60 C 102 62, 120 74, 134 86" stroke="#FFE169" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.72"/>
+          <path d="M 278 106 C 308 84, 328 64, 318 54 C 304 50, 276 68, 254 84 Z" fill="url(#badanGrad)"/>
+          <path d="M 310 60 C 298 62, 280 74, 266 86" stroke="#FFE169" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.72"/>
+        </g>
+
+        <!-- Siluet utama badan burung hantu -->
+        <path d="M 200 64 C 276 64, 316 114, 316 192 C 316 276, 274 328, 200 328 C 126 328, 84 276, 84 192 C 84 114, 124 64, 200 64 Z" fill="url(#badanGrad)"/>
+
+        <!-- Bayangan lembut bagian bawah badan (dirender sebelum perut agar bersih) -->
+        <path d="M 92 268 C 110 312, 150 328, 200 328 C 250 328, 290 312, 308 268 C 286 300, 248 314, 200 314 C 152 314, 114 300, 92 268 Z" fill="#0E56A8" opacity="0.24"/>
+
+        <!-- Perut berbulu lembut (Plush Owl Belly) -->
+        <path d="M 200 216 C 248 216, 278 242, 276 278 C 274 312, 242 326, 200 326 C 158 326, 126 312, 124 278 C 122 242, 152 216, 200 216 Z" fill="url(#perutGrad)" opacity="0.94"/>
+
+        <!-- Corak bulu V di dada/perut -->
+        <g stroke="#1464BC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.34">
+          <path d="M 162 246 l 8 7 l 8 -7"/>
+          <path d="M 192 250 l 8 7 l 8 -7"/>
+          <path d="M 222 246 l 8 7 l 8 -7"/>
+          <path d="M 150 272 l 8 7 l 8 -7"/>
+          <path d="M 178 276 l 8 7 l 8 -7"/>
+          <path d="M 206 276 l 8 7 l 8 -7"/>
+          <path d="M 234 272 l 8 7 l 8 -7"/>
+          <path d="M 166 298 l 8 7 l 8 -7"/>
+          <path d="M 218 298 l 8 7 l 8 -7"/>
+        </g>
+
+        <!-- Piringan wajah burung hantu (Facial Disc) -->
+        <path d="M 200 130 C 224 104, 298 110, 300 172 C 302 220, 252 236, 200 224 C 148 236, 98 220, 100 172 C 102 110, 176 104, 200 130 Z" fill="#E6F8FF" opacity="0.30"/>
+
+        <!-- Kilau glossy dahi kiri atas -->
+        <ellipse cx="136" cy="96" rx="22" ry="8.5" transform="rotate(-22 136 96)" fill="#FFFFFF" opacity="0.38"/>
+        <circle cx="108" cy="112" r="4.5" fill="#FFFFFF" opacity="0.32"/>
+      </g>
+
+      <!-- Kaki & Cakar Burung Hantu 3D (dengan jambul kaki & kuku cakar) -->
+      <g class="" style="transform-origin: 200px 326px" transform="translate(0, 0)">
+        <!-- Kaki Kiri -->
+        <g transform="translate(158.0, 326.0)">
+          <ellipse cx="0" cy="12" rx="24" ry="5.5" fill="#0E56A8" opacity="0.18"/>
+          <path d="M -20 -10 Q -22 2 -10 4 Q 0 7 10 4 Q 22 2 20 -10 Z" fill="url(#badanGrad)"/>
+          <g transform="translate(-12, 1) rotate(-18)">
+            <path d="M -6.5 -7 C -7.5 2, -6.5 11, 0 13.5 C 6.5 11, 7.5 2, 6.5 -7 C 4.5 -11, -4.5 -11, -6.5 -7 Z" fill="url(#paruhGrad)" stroke="#B55308" stroke-width="1.5"/>
+            <ellipse cx="-1.5" cy="-2.5" rx="2.6" ry="4.2" fill="#FFF3B0" opacity="0.65"/>
+            <path d="M -3.2 10 Q 0 17.5 3.2 10 Q 0 12.5 -3.2 10 Z" fill="#4A3222" stroke="#2B1B10" stroke-width="0.9" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(12, 1) rotate(18)">
+            <path d="M -6.5 -7 C -7.5 2, -6.5 11, 0 13.5 C 6.5 11, 7.5 2, 6.5 -7 C 4.5 -11, -4.5 -11, -6.5 -7 Z" fill="url(#paruhGrad)" stroke="#B55308" stroke-width="1.5"/>
+            <ellipse cx="-1.5" cy="-2.5" rx="2.6" ry="4.2" fill="#FFF3B0" opacity="0.65"/>
+            <path d="M -3.2 10 Q 0 17.5 3.2 10 Q 0 12.5 -3.2 10 Z" fill="#4A3222" stroke="#2B1B10" stroke-width="0.9" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(0, 2.5)">
+            <path d="M -7.5 -8 C -8.5 3, -7.5 13, 0 15.5 C 7.5 13, 8.5 3, 7.5 -8 C 5.5 -12, -5.5 -12, -7.5 -8 Z" fill="url(#paruhGrad)" stroke="#B55308" stroke-width="1.6"/>
+            <ellipse cx="-1.8" cy="-3" rx="3.2" ry="5" fill="#FFF3B0" opacity="0.72"/>
+            <path d="M -3.8 11.5 Q 0 19.5 3.8 11.5 Q 0 14 -3.8 11.5 Z" fill="#4A3222" stroke="#2B1B10" stroke-width="1.0" stroke-linejoin="round"/>
+          </g>
+        </g>
+        <!-- Kaki Kanan -->
+        <g transform="translate(242.0, 326.0)">
+          <ellipse cx="0" cy="12" rx="24" ry="5.5" fill="#0E56A8" opacity="0.18"/>
+          <path d="M -20 -10 Q -22 2 -10 4 Q 0 7 10 4 Q 22 2 20 -10 Z" fill="url(#badanGrad)"/>
+          <g transform="translate(-12, 1) rotate(-18)">
+            <path d="M -6.5 -7 C -7.5 2, -6.5 11, 0 13.5 C 6.5 11, 7.5 2, 6.5 -7 C 4.5 -11, -4.5 -11, -6.5 -7 Z" fill="url(#paruhGrad)" stroke="#B55308" stroke-width="1.5"/>
+            <ellipse cx="-1.5" cy="-2.5" rx="2.6" ry="4.2" fill="#FFF3B0" opacity="0.65"/>
+            <path d="M -3.2 10 Q 0 17.5 3.2 10 Q 0 12.5 -3.2 10 Z" fill="#4A3222" stroke="#2B1B10" stroke-width="0.9" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(12, 1) rotate(18)">
+            <path d="M -6.5 -7 C -7.5 2, -6.5 11, 0 13.5 C 6.5 11, 7.5 2, 6.5 -7 C 4.5 -11, -4.5 -11, -6.5 -7 Z" fill="url(#paruhGrad)" stroke="#B55308" stroke-width="1.5"/>
+            <ellipse cx="-1.5" cy="-2.5" rx="2.6" ry="4.2" fill="#FFF3B0" opacity="0.65"/>
+            <path d="M -3.2 10 Q 0 17.5 3.2 10 Q 0 12.5 -3.2 10 Z" fill="#4A3222" stroke="#2B1B10" stroke-width="0.9" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(0, 2.5)">
+            <path d="M -7.5 -8 C -8.5 3, -7.5 13, 0 15.5 C 7.5 13, 8.5 3, 7.5 -8 C 5.5 -12, -5.5 -12, -7.5 -8 Z" fill="url(#paruhGrad)" stroke="#B55308" stroke-width="1.6"/>
+            <ellipse cx="-1.8" cy="-3" rx="3.2" ry="5" fill="#FFF3B0" opacity="0.72"/>
+            <path d="M -3.8 11.5 Q 0 19.5 3.8 11.5 Q 0 14 -3.8 11.5 Z" fill="#4A3222" stroke="#2B1B10" stroke-width="1.0" stroke-linejoin="round"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- Topi Toga Akademik -->
+      <g transform="translate(0, 0) rotate(-3 200 54)">
+        <path d="M 128 79 Q 200 99 272 79 Q 200 90 128 79 Z" fill="#0B468C" opacity="0.32"/>
+        <path d="M 134 48 L 129 77 Q 200 94 271 77 L 266 48 Z" fill="url(#togaKubah)"/>
+        <path d="M 140 50 L 136 73 Q 165 81 188 82 L 188 52 Z" fill="#FFFFFF" opacity="0.10"/>
+        <path d="M 129 71.5 Q 200 88.5 271 71.5 L 271 77.5 Q 200 94.5 129 77.5 Z" fill="#FFC94D"/>
+        <path d="M 80 41 L 200 72 L 320 41 L 320 48 L 200 80 L 80 48 Z" fill="#15181F"/>
+        <path d="M 200 10 L 320 41 L 200 72 L 80 41 Z" fill="url(#togaPapan)" stroke="#383E4C" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M 200 16 L 301 41 L 200 66 L 99 41 Z" fill="none" stroke="#687082" stroke-width="1.2" opacity="0.35" stroke-linejoin="round"/>
+        <ellipse cx="200" cy="41" rx="10.5" ry="5.8" fill="#E08E12"/>
+        <ellipse cx="200" cy="39.3" rx="8.2" ry="4.4" fill="#FFD966"/>
+        <path d="M 192 42 Q 146 44 116 53 Q 103.0 68.0 98.0 87.0" stroke="#FFC94D" stroke-width="4.6" fill="none" stroke-linecap="round"/>
+        <g transform="translate(98.0, 87.0)">
+          <path d="M 0 -1 L -9 19 Q 0 23.5 9 19 Z" fill="#F5A623"/>
+          <path d="M 0 -1 L -6.5 18 Q -1 20 2.5 19 Z" fill="#FFD966"/>
+          <ellipse cx="0" cy="-1" rx="5.8" ry="3.5" fill="#FFE680" stroke="#D9820B" stroke-width="1"/>
+        </g>
+      </g>
+  
+          
+      <g class="anim-eyes" style="transform-origin: 200px 172px">
+        <circle cx="155" cy="172" r="41" fill="#FFFFFF"/>
+        <circle cx="245" cy="172" r="41" fill="#FFFFFF"/>
+        <g class="anim-pupil" style="transform-origin: 200px 176px">
+          <circle cx="157" cy="184" r="20" fill="#17313F"/>
+          <circle cx="243" cy="184" r="20" fill="#17313F"/>
+          <circle cx="165" cy="174" r="7.5" fill="#FFFFFF"/>
+          <circle cx="251" cy="174" r="7.5" fill="#FFFFFF"/>
+          <circle cx="149" cy="198" r="3.5" fill="#FFFFFF" opacity="0.9"/>
+          <circle cx="235" cy="198" r="3.5" fill="#FFFFFF" opacity="0.9"/>
+        </g>
+      </g>
+          <g class="anim-brows">
+            <path d="M114 124 q28 -16 52 -6" stroke="#0D3B6E" stroke-width="10.5" fill="none" stroke-linecap="round"/>
+            <path d="M234 118 q24 -10 52 6" stroke="#0D3B6E" stroke-width="10.5" fill="none" stroke-linecap="round"/>
+          </g>
+          <ellipse cx="103" cy="212" rx="13" ry="8.2" fill="#FF8AB8" opacity="0.88"/>
+          <ellipse cx="297" cy="212" rx="13" ry="8.2" fill="#FF8AB8" opacity="0.88"/>
+          
+      <!-- Paruh Burung Hantu 3D (Satu-satunya Paruh tanpa Mulut Tambahan) -->
+      <g transform="translate(0, 0)">
+        <path d="M 183 195 C 200 189, 217 195, 200 223 C 183 195, 183 195, 183 195 Z" fill="#0E56A8" opacity="0.22"/>
+        <path d="M 200 186 C 216 186, 221 199, 200 219 C 179 199, 184 186, 200 186 Z" fill="url(#paruhGrad)" stroke="#9E4706" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M 200 187 C 214 187, 218 199, 200 217 C 203 203, 203 194, 200 187 Z" fill="#B54E08" opacity="0.22"/>
+        <ellipse cx="195" cy="194" rx="5.5" ry="2.8" transform="rotate(-18 195 194)" fill="#FFF5C0" opacity="0.9"/>
+      </g>
+          
+      <!-- Kacamata Satu Mata (Monocle) dengan Rantai Emas -->
+      <g class="" transform="translate(0, 0)" style="transform-origin: 245px 172px">
+        
+        <circle cx="245" cy="172" r="46" fill="#E0F7FF" opacity="0.16"/>
+        <path d="M 222 142 L 236 128 M 256 210 L 274 192" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" opacity="0.65"/>
+      
+        <circle cx="245" cy="172" r="46" fill="none" stroke="url(#emasGrad)" stroke-width="6.8"/>
+        <circle cx="245" cy="172" r="43" fill="none" stroke="#FFF3B0" stroke-width="1.4" opacity="0.82"/>
+        <rect x="289" y="168" width="9" height="10" rx="3" fill="url(#emasGrad)" stroke="#9E5806" stroke-width="1.4"/>
+        <circle cx="295" cy="173" r="2.2" fill="#17313F"/>
+        <!-- Rantai Emas Menggantung Rapi ke Pin Dada Samping -->
+        <g class="" style="transform-origin: 295px 175px">
+          <path d="M 295 177 Q 310 220 268 242" fill="none" stroke="#072C59" stroke-width="4.2" stroke-linecap="round" opacity="0.22" transform="translate(1.5, 3)"/>
+          <path d="M 295 177 Q 310 220 268 242" fill="none" stroke="#D9820B" stroke-width="4.0" stroke-linecap="round" stroke-dasharray="3.5 5.5"/>
+          <path d="M 295 177 Q 310 220 268 242" fill="none" stroke="#FFE680" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3.5 5.5" stroke-dashoffset="1.2"/>
+          <circle cx="268" cy="242" r="4.8" fill="url(#emasGrad)" stroke="#9E5806" stroke-width="1.4"/>
+          <circle cx="266.8" cy="240.8" r="1.6" fill="#FFFFFF" opacity="0.9"/>
+        </g>
+      </g>
+        
+  
+          <g>
+            <path d="M118 262 L194 274 L206 274 L282 262 L276 314 L206 326 L194 326 L124 314 Z" fill="#072C59" opacity="0.22"/>
+            <path d="M126 258 Q162 240 200 264 Q238 240 274 258 L270 296 L200 310 L130 296 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M129 262 Q163 246 200 268 Q237 246 271 262" fill="none" stroke="#94B2CC" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="200" y1="264" x2="200" y2="276" stroke="#94B2CC" stroke-width="1.8"/>
+            <path d="M120 261 L193 273 L193 318 L124 305 Z" fill="#F59E1B" stroke="#B45309" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M207 273 L280 261 L276 305 L207 318 Z" fill="#E0860B" stroke="#B45309" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M131 270 L184 279 L184 308 L134 298 Z" fill="none" stroke="#FFE082" stroke-width="1.6" stroke-linejoin="round" opacity="0.85"/>
+            <path d="M216 279 L269 270 L266 298 L216 308 Z" fill="none" stroke="#FFE082" stroke-width="1.6" stroke-linejoin="round" opacity="0.85"/>
+            <path d="M196 316 L194 332 L200 327 L206 332 L204 316 Z" fill="#F43F5E" stroke="#BE123C" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M192 272 Q200 276 208 272 L208 319 Q200 323 192 319 Z" fill="#C26408" stroke="#92400E" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M193 283 Q200 286 207 283 M193 306 Q200 309 207 306" stroke="#FFE082" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+        
+  
+        <g>
+          <!-- Sayap Kiri Utuh Memeluk Sampul Kiri Buku (Tanpa Celah di Bahu) -->
+          <path d="M 84.2 182.0 C 54.0 198.0, 42.0 238.0, 58.0 274.0 C 70.0 296.0, 100.0 304.0, 138.0 298.0 C 152.0 296.0, 152.0 284.0, 134.0 283.0 C 150.0 281.0, 150.0 269.0, 132.0 269.0 C 145.0 266.0, 144.0 255.0, 126.0 256.0 C 110.0 244.0, 96.0 218.0, 84.2 182.0 Z" fill="#0E56A8" opacity="0.18" transform="translate(2, 4)"/>
+          <path d="M 84.2 182.0 C 54.0 198.0, 42.0 238.0, 58.0 274.0 C 70.0 296.0, 100.0 304.0, 138.0 298.0 C 152.0 296.0, 152.0 284.0, 134.0 283.0 C 150.0 281.0, 150.0 269.0, 132.0 269.0 C 145.0 266.0, 144.0 255.0, 126.0 256.0 C 110.0 244.0, 96.0 218.0, 84.2 182.0 Z" fill="url(#grad_front_L1)"/>
+          <path d="M 84.2 184.0 C 60.0 198.0, 48.0 230.0, 62.0 258.0 C 69.0 270.0, 82.0 268.0, 80.0 254.0 C 89.0 264.0, 102.0 260.0, 98.0 244.0 C 94.0 226.0, 89.0 206.0, 84.2 184.0 Z" fill="#5CC8FF" opacity="0.34"/>
+          <path d="M 134.0 283.0 Q 114.0 281.0 98.0 273.0 M 132.0 269.0 Q 114.0 267.0 100.0 260.0" stroke="#0B3B70" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.45"/>
+          <path d="M 75.0 192.0 C 52.0 210.0, 46.0 244.0, 62.0 272.0 C 72.0 290.0, 98.0 297.0, 128.0 294.0" stroke="#9EE8FF" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="0.62"/>
+
+          <!-- Sayap Kanan Utuh Memeluk Sampul Kanan Buku (Tanpa Celah di Bahu) -->
+          <path d="M 315.8 182.0 C 346.0 198.0, 358.0 238.0, 342.0 274.0 C 330.0 296.0, 300.0 304.0, 262.0 298.0 C 248.0 296.0, 248.0 284.0, 266.0 283.0 C 250.0 281.0, 250.0 269.0, 268.0 269.0 C 255.0 266.0, 256.0 255.0, 274.0 256.0 C 290.0 244.0, 304.0 218.0, 315.8 182.0 Z" fill="#0E56A8" opacity="0.18" transform="translate(-2, 4)"/>
+          <path d="M 315.8 182.0 C 346.0 198.0, 358.0 238.0, 342.0 274.0 C 330.0 296.0, 300.0 304.0, 262.0 298.0 C 248.0 296.0, 248.0 284.0, 266.0 283.0 C 250.0 281.0, 250.0 269.0, 268.0 269.0 C 255.0 266.0, 256.0 255.0, 274.0 256.0 C 290.0 244.0, 304.0 218.0, 315.8 182.0 Z" fill="url(#grad_front_R1)"/>
+          <path d="M 315.8 184.0 C 340.0 198.0, 352.0 230.0, 338.0 258.0 C 331.0 270.0, 318.0 268.0, 320.0 254.0 C 311.0 264.0, 298.0 260.0, 302.0 244.0 C 306.0 226.0, 311.0 206.0, 315.8 184.0 Z" fill="#5CC8FF" opacity="0.34"/>
+          <path d="M 266.0 283.0 Q 286.0 281.0 302.0 273.0 M 268.0 269.0 Q 286.0 267.0 300.0 260.0" stroke="#0B3B70" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.45"/>
+          <path d="M 325.0 192.0 C 348.0 210.0, 354.0 244.0, 338.0 272.0 C 328.0 290.0, 302.0 297.0, 272.0 294.0" stroke="#9EE8FF" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="0.62"/>
+        </g>
+</svg>

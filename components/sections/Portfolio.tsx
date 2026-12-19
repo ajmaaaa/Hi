@@ -5,6 +5,7 @@ import Arrow from '@/components/ui/Arrow'
 import Button from '@/components/ui/Button'
 import type { CardLayout } from '@/components/ui/useCardLayout'
 import { projects } from '@/lib/projects'
+import { fredoka } from '@/styles/fonts'
 import styles from './Portfolio.module.css'
 
 type Project = (typeof projects)[number]
@@ -98,13 +99,13 @@ function ProjectPreview({ project }: { project: Project }) {
   switch (project.id) {
     case 'nalara':
       return (
-        <div className={styles.studyDesk}>
-          <div className={styles.browser}>
-            <span aria-hidden="true">nalara.web.id</span>
-            <img src="/projects/nalara/dashboard.webp" width="1440" height="1000" loading="lazy" alt="Nalara dashboard with courses and weekly study progress" />
+        <div className={styles.nalaraScene}>
+          <div className={styles.laptop}>
+            <img src="/projects/nalara/dashboard.webp" width="1800" height="1250" loading="lazy" alt="Nalara dashboard with courses and weekly study progress" />
           </div>
           <img className={styles.mobileView} src="/projects/nalara/mobile.webp" width="780" height="1688" loading="lazy" alt="Nalara on Android in dark mode" />
-          <img className={styles.owl} src="/projects/nalara/owl.svg" width="220" height="216" alt="" loading="lazy" />
+          <img className={styles.nala} src="/projects/nalara/nala.svg" width="400" height="400" loading="lazy" alt="Nala, the blue owl, reading a book" />
+          <img className={styles.octo} src="/projects/nalara/octo.svg" width="400" height="400" loading="lazy" alt="Octo, the orange octopus, waving" />
         </div>
       )
     case 'scretor':
@@ -143,7 +144,7 @@ function ProjectDetails({ project }: { project: Project }) {
               {'icon' in project && <img src={project.icon} alt="" width="80" height="80" loading="lazy" />}
               {project.category}
             </p>
-            <h3 className="font-display font-extrabold">
+            <h3 className={project.id === 'nalara' ? fredoka.className : 'font-display font-extrabold'}>
               {project.id === 'scretor' ? <>Scretor <span>Translator</span></> : project.title}
             </h3>
           </div>

@@ -7,6 +7,13 @@ export const bricolage = localFont({
   display: 'swap',
 })
 
+export const fredoka = localFont({
+  src: '../public/fonts/fredoka-700.woff2',
+  weight: '700',
+  display: 'swap',
+  preload: false,
+})
+
 export const dmSans = localFont({
   src: [
     { path: '../public/fonts/dm-sans-500.woff2', weight: '500' },

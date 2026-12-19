@@ -95,7 +95,7 @@
   font-size: 8.3cqw;
   letter-spacing: -.027em;
 }
-:is(.nalara, .scretor, .aerocity) .details li {
+:is(.scretor, .aerocity) .details li {
   border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
   border-radius: .45em;
   background: transparent;
@@ -110,79 +110,63 @@
   font-weight: 700;
 }
 
-/* Squared paper, highlighter ink and the two study views. */
+/* Nalara's two study companions share the foreground of the device scene. */
 .nalara {
-  grid-template-columns: 40% 60%;
-  color: #14284b;
-  background-color: #fffbee;
-  background-image: linear-gradient(#3155940f 1px, transparent 1px),
-                    linear-gradient(90deg, #3155940f 1px, transparent 1px);
-  background-size: clamp(20px, 2.5cqw, 30px) clamp(20px, 2.5cqw, 30px);
+  grid-template-columns: 39% 61%;
+  color: #0b2545;
+  background: #f7fbff url('/projects/nalara/sky.svg') right center / 73% 100% no-repeat;
 }
 .nalara .identity h3 {
   position: relative;
-  isolation: isolate;
-  margin-bottom: .55cqw;
+  width: fit-content;
+  font-size: 9.25cqw;
+  letter-spacing: -.012em;
 }
 .nalara .identity h3::after {
   content: '';
   position: absolute;
-  z-index: -1;
-  left: -2%;
-  right: -4%;
-  bottom: -4%;
-  height: 22%;
-  transform: rotate(-2deg);
-  background: #ffce30;
-  clip-path: polygon(0 26%, 38% 5%, 96% 0, 93% 17%, 100% 14%, 98% 71%, 75% 61%, 4% 97%, 6% 72%, 1% 82%);
+  width: .74em;
+  height: .44em;
+  right: -.21em;
+  top: -.03em;
+  transform: rotate(16deg);
+  background: url('/projects/nalara/cap.svg') center / contain no-repeat;
 }
-.nalara .details > p { color: #344866; }
-.nalara .details a { color: white; background: #14284b; }
-.nalara .art::before {
-  content: '';
-  position: absolute;
-  inset: -10% -24% -15% 18%;
-  background: linear-gradient(125deg, #ffe382, #ffc222 74%);
-  transform: rotate(12deg);
-  border-radius: 37% 0 0 23% / 54% 0 0 35%;
+.nalara .details > p { color: #36516f; }
+.nalara .details li { color: #234972; background: #e4f1fd; }
+.nalara .details a {
+  color: white;
+  background: #0b2545;
+  box-shadow: 0 .28em 0 #05162c, 0 .55em 1em #18375e21;
 }
-.studyDesk {
+.nalaraScene {
   position: relative;
   width: 100%;
-  aspect-ratio: 700/620;
-  background: url('/projects/nalara/study.svg') center / contain no-repeat;
+  aspect-ratio: 732 / 675;
 }
-.browser {
+.laptop {
   position: absolute;
-  top: 17%;
-  left: 12%;
-  width: 81.5%;
-  transform: rotate(-5deg);
-  border-radius: 3.2% / 4.2%;
-  background: #fff;
-  overflow: hidden;
-  border: 1px solid #14284b26;
-  box-shadow: 0 .25cqw #c5c1b8, 0 1.5cqw 3cqw #563d1740;
+  top: 11.5%;
+  right: 5%;
+  width: 75%;
+  padding: 1.55% 1.05% 1.75%;
+  border-radius: 3.6% 3.6% 1% 1% / 5% 5% 1% 1%;
+  background: radial-gradient(circle at 50% 1.35%, #475975 .42%, #0b1220 .52%, transparent .7%), #172338;
+  box-shadow: 0 0 0 .12cqw #74869c, 0 0 0 .24cqw #f7fafc, 0 1.35cqw 3.6cqw #34578538;
 }
-.browser span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-block: 1.2%;
-  font-size: 1cqw;
-  font-weight: 700;
-  background: #f2f4fa;
-  color: #38455b;
-}
-.browser span::before {
-  position: absolute;
-  left: 3%;
+.laptop img { width: 100%; border-radius: 1.5% / 2.1%; }
+.laptop::after {
   content: '';
-  width: 1.4%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #f08c74;
-  box-shadow: 1.2cqw 0 #f3c348, 2.4cqw 0 #62b792;
+  position: absolute;
+  top: 99.5%;
+  left: -5%;
+  width: 110%;
+  height: 4.3%;
+  background:
+    radial-gradient(ellipse 10% 54% at 50% 0, #aebccb 75%, transparent 80%),
+    linear-gradient(#f6f9fc, #aebccd 62%, #788da5 69%, #d3dfec);
+  border-radius: .2cqw .2cqw 3cqw 3cqw / .2cqw .2cqw 1.4cqw 1.4cqw;
+  box-shadow: 0 .6cqw .95cqw #223c5f38;
 }
 .mobileView, .screen {
   position: absolute;
@@ -192,19 +176,14 @@
   box-shadow: 0 0 0 1px #70777d, .15cqw .18cqw 0 .12cqw #17191b, 0 1.3cqw 2.4cqw #0a152d47;
 }
 .mobileView {
-  left: 4.8%;
-  top: 36%;
-  width: 23%;
-  transform: rotate(7deg);
+  width: 22.5%;
+  left: 4%;
+  bottom: 13%;
+  box-shadow: 0 0 0 .17cqw #78899e, 0 0 0 .24cqw #233044, 0 1.2cqw 2cqw #253d604a;
 }
-.owl {
-  position: absolute;
-  right: 8%;
-  bottom: 4%;
-  width: 23.5%;
-  transform: rotate(9deg);
-  filter: drop-shadow(0 .5cqw .4cqw #65461047);
-}
+.nala, .octo { position: absolute; width: 33%; bottom: 3%; }
+.nala { right: 35%; }
+.octo { right: 7%; }
 
 /* The Korean and English balloons quote the same panel in the reader. */
 .scretor {
@@ -536,9 +515,15 @@
   .details a { margin-top: auto; }
   :is(.nalara, .scretor, .aerocity) .identity h3 { font-size: 12cqw; margin-top: 2cqw; }
   :is(.nalara, .scretor, .aerocity) .identity img { width: 2.05em; }
-  .nalara .art::before { inset: -45% -5% 15% -30%; transform: rotate(-9deg); }
-  .studyDesk { width: 73%; }
-  .browser span { font-size: 1.4cqw; }
+  .nalara { background-image: none; }
+  .nalara .art { background: url('/projects/nalara/sky.svg') right top / 128% 100% no-repeat; }
+  .nalara .identity h3 { font-size: 13.5cqw; }
+  .nalaraScene { width: 90%; aspect-ratio: 90 / 64; }
+  .laptop { top: 9%; width: 72%; right: 8%; }
+  .mobileView { width: 23%; bottom: 12%; left: 3%; }
+  .nala, .octo { width: 29%; bottom: 0; }
+  .nala { right: 28%; }
+  .octo { right: 3%; }
   .scretor .art { background-size: 108% 135%; background-position: top right; }
   .comic { width: 65%; }
   .sourceBubble { left: -12%; width: 46%; }

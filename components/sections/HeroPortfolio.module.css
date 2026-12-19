@@ -219,4 +219,5 @@
   .preview strong { position: relative; z-index: 1; font-size: 3.32cqw; white-space: nowrap; }
   .preview span { display: none; }
   .preview img { left: 2%; top: -1%; width: 96%; }
+  .preview:first-child img { top: 13%; }
 }
