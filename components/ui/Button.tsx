@@ -1,49 +1,28 @@
-'use client'
-
-import { motion } from 'framer-motion'
+import type { ReactNode } from 'react'
+import Arrow from './Arrow'
+import GitHubIcon from './GitHubIcon'
 
 interface ButtonProps {
-  variant?: 'solid' | 'outline'
   id?: string
-  children: React.ReactNode
-  onClick?: () => void
-  href?: string
-  className?: string
+  href: string
+  children: ReactNode
+  download?: boolean
 }
 
-export default function Button({ variant = 'solid', id, children, onClick, href, className = '' }: ButtonProps) {
-  const base =
-    'inline-flex items-center justify-center font-[family-name:var(--font-libertinus)] text-base tracking-wide rounded-lg transition-all duration-200 select-none cursor-pointer'
-  const styles = {
-    solid: 'bg-neutral-600 text-white shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] hover:bg-neutral-700',
-    outline: 'bg-white text-black border border-neutral-300 shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] hover:bg-neutral-50',
-  }
-
-  if (href) {
-    return (
-      <motion.a
-        id={id}
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`${base} ${styles[variant]} px-7 py-3 ${className}`}
-        whileHover={{ y: -2 }}
-        whileTap={{ scale: 0.97 }}
-      >
-        {children}
-      </motion.a>
-    )
-  }
-
+export default function Button({ id, href, children, download }: ButtonProps) {
+  const repository = href.startsWith('https://github.com/')
+  const colors = repository ? 'bg-[#1f2328] text-white hover:bg-[#32383f]' : download ? 'bg-white text-ink' : 'bg-ink text-white'
   return (
-    <motion.button
+    <a
       id={id}
-      onClick={onClick}
-      className={`${base} ${styles[variant]} px-7 py-3 ${className}`}
-      whileHover={{ y: -2 }}
-      whileTap={{ scale: 0.97 }}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`inline-flex min-h-12 items-center justify-center gap-3 rounded-2xl px-[clamp(1rem,2.1vw,2.4rem)] py-3 text-[clamp(1rem,1.24vw,1.3rem)] font-bold whitespace-nowrap shadow-control transition-transform select-none hover:-translate-y-1 active:translate-y-0 lg:min-h-[clamp(3.25rem,4vw,4.5rem)] lg:rounded-[1.25rem] ${colors}`}
     >
+      {repository && <GitHubIcon className="size-6" />}
       {children}
-    </motion.button>
+      {!repository && <Arrow direction={download ? 'download' : 'out'} className={`size-[1.1em] ${download ? '' : 'text-sun'}`} />}
+    </a>
   )
 }

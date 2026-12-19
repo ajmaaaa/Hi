@@ -1,57 +1,53 @@
 'use client'
 
+import { useRef } from 'react'
+import Arrow from '@/components/ui/Arrow'
+
 const NAV_ITEMS = [
   { label: 'About', id: 'about' },
-  { label: 'P&E', id: 'portfolio' },
+  { label: 'Projects', id: 'portfolio' },
   { label: 'Tech Stack', id: 'techstack' },
-  // { label: 'Certifications', id: 'certifications' },
   { label: 'Contact', id: 'contact' },
 ]
 
 export default function Navbar() {
+  const menu = useRef<HTMLDetailsElement>(null)
+
+  function closeMenu() {
+    if (menu.current) menu.current.open = false
+  }
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.05)] py-3 md:py-5">
-      <div className="w-full px-4 sm:px-6 lg:px-12 flex items-center justify-between">
-        <a
-          href="#hero"
-          className="font-[family-name:var(--font-fredericka)] text-lg sm:text-xl lg:text-2xl text-black tracking-[3px] sm:tracking-[4px] uppercase select-none hover:opacity-60 transition-opacity duration-200 bg-transparent border-0 cursor-pointer"
-        >
-          PORTOFOLIO
+    <header className="fixed inset-x-0 top-0 z-50 bg-paper/85 backdrop-blur-xl" onBlur={event => {
+      if (!event.currentTarget.contains(event.relatedTarget)) closeMenu()
+    }}>
+      <div className="page-width flex h-(--header-height) items-center justify-between">
+        <a href="#hero" onClick={closeMenu} className="font-display text-[1.55rem] leading-none font-extrabold md:text-[clamp(1.6rem,2.1vw,2rem)]">
+          Portofolio
         </a>
-        <nav className="hidden md:flex gap-6 lg:gap-12" aria-label="Main navigation">
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.id}
-              id={`nav-${item.id}`}
-              href={`#${item.id}`}
-              className="font-[family-name:var(--font-imfell)] text-base text-black tracking-widest uppercase hover:opacity-50 transition-opacity duration-200 bg-transparent border-0 cursor-pointer"
-            >
-              {item.label}
+        <nav className="hidden items-center gap-[clamp(2rem,4.2vw,4.75rem)] md:flex" aria-label="Main navigation">
+          {NAV_ITEMS.map(({ label, id }) => (
+            <a key={id} id={`nav-${id}`} href={`#${id}`} className="group flex items-center gap-2 py-3 text-[clamp(.95rem,1.12vw,1.125rem)] font-semibold underline-offset-4 hover:underline">
+              {label}
+              {id === 'contact' && <Arrow direction="out" className="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />}
             </a>
           ))}
         </nav>
-
-        <details className="group md:hidden">
-          <summary aria-label="Toggle navigation menu" className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-black/10 bg-white text-black [&::-webkit-details-marker]:hidden">
-            <span className="sr-only">Menu</span>
-            <span className="flex w-5 flex-col gap-1.5" aria-hidden="true">
-              <span className="h-px w-full bg-current transition-transform group-open:translate-y-[3.5px] group-open:rotate-45" />
-              <span className="h-px w-full bg-current transition-transform group-open:-translate-y-[3.5px] group-open:-rotate-45" />
-            </span>
+        <details ref={menu} className="group md:hidden" onKeyDown={event => {
+          if (event.key === 'Escape') {
+            closeMenu()
+            menu.current?.querySelector('summary')?.focus()
+          }
+        }}>
+          <summary aria-label="Toggle navigation menu" className="flex size-11 cursor-pointer list-none items-center justify-center rounded-full group-open:bg-ink group-open:text-white [&::-webkit-details-marker]:hidden">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+              <path className="group-open:hidden" d="M2 10h24M2 18h24" />
+              <path className="hidden group-open:block" d="M7 7l14 14M7 21 21 7" />
+            </svg>
           </summary>
-          <nav
-            id="mobile-navigation"
-            aria-label="Mobile navigation"
-            className="absolute left-4 right-4 top-[calc(100%+8px)] grid grid-cols-2 gap-2 rounded-2xl border border-black/10 bg-white p-3 shadow-[0_18px_50px_rgba(0,0,0,0.14)]"
-          >
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className="rounded-xl px-3 py-3 text-left font-[family-name:var(--font-imfell)] text-sm uppercase tracking-[2px] transition-colors hover:bg-zinc-100"
-              >
-                {item.label}
-              </a>
+          <nav aria-label="Mobile navigation" className="absolute inset-x-4 top-full grid grid-cols-2 gap-1 rounded-2xl bg-white p-3 shadow-card">
+            {NAV_ITEMS.map(({ label, id }) => (
+              <a key={id} href={`#${id}`} onClick={closeMenu} className="rounded-xl px-4 py-3 font-semibold hover:bg-sun">{label}</a>
             ))}
           </nav>
         </details>

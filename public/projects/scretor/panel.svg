@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 710" fill="none" preserveAspectRatio="none">
+  <defs>
+    <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+      <circle cx="6.5" cy="6.5" r="3.7" fill="#072420"/>
+    </pattern>
+    <linearGradient id="page" x1="0" y1="1" x2=".7" y2="0">
+      <stop stop-color="#31b39b"/><stop offset="1" stop-color="#aeffcf"/>
+    </linearGradient>
+    <linearGradient id="fade" x2="0.3" y2="1">
+      <stop stop-color="white"/><stop offset=".48" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/>
+    </linearGradient>
+    <mask id="shade"><path d="M0 0H660V710H0Z" fill="url(#fade)"/></mask>
+    <clipPath id="edge"><path d="M0 0H632L465 710H0Z"/></clipPath>
+  </defs>
+  <path d="M627 0h23L479 710h-15z" fill="#6df2c1"/>
+  <g clip-path="url(#edge)">
+    <path d="M0 0H645V710H0Z" fill="url(#page)"/>
+    <path d="M0 0H660V710H0Z" fill="url(#dots)" mask="url(#shade)" opacity=".54"/>
+    <path d="m0 0 213 205L-5 68zM128 0l121 177L84-6zm56 0 76 142L203 0zm252 0-32 149L472 0zm132 0L429 232 643 0zm93 83L422 275l242-147zM0 267l178 26L0 283zm0 28 141 17L0 318zm0 109 184-52L0 426zm0 66 137-50L0 482zm0 68 208-132L0 582zm0 113 235-231L0 737zm79 67 166-241-125 241zm111 0 90-211-61 211zm256 0-57-235 91 235zm221-76L439 427l218 137zm0-170L489 368l170 57z" fill="#0e5148" opacity=".72"/>
+    <path d="M0 124 153 238 0 143zm13 271 115-33L0 402zm614-244L468 267l122-77zm-29 106L465 299l172-75zM142 710l77-129-54 129zm156 0 4-138 12 138Z" fill="#ffffed"/>
+    <path d="M-9 555 164 437M475 179 651-5M-7 25l175 127m229 420 36 146" stroke="#0b2322" stroke-width="5"/>
+  </g>
+  <g stroke="#0b2322" stroke-width="4" fill="#fffde9" stroke-linejoin="round">
+    <path d="m471 112 20 17 45-35-27 52 9 22-22-4-35 24 14-36-9-8 16-3Z"/>
+    <path d="m90 508 1-30 22 16 30-27-9 39 26 17-37 4-6 33-17-29-35 3Z"/>
+    <path d="m151 552 13-18 1 21 16 5-17 9-5 18-6-16-21-6Z"/>
+  </g>
+  <path d="m31 75 4 34m11-7 11-40m4 51 27-24" stroke="#082522" stroke-width="7" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,155 @@
+.section {
+  --rail-gap: clamp(1rem, 20vw - 13rem, 3.25rem);
+  --card-width: min(28.5vw, 21.25rem);
+  --card-height: clamp(26.5rem, 44vw, 31.25rem);
+  --inset: clamp(.5rem, .82vw, .7rem);
+  --logo-size: clamp(2.5rem, 4.1vw, 3.25rem);
+  --icon-size: clamp(1.9rem, 3.2vw, 2.5rem);
+  --radius: 1.5rem;
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(2.5rem, 4.5vw, 5rem) 2rem;
+  overflow: clip;
+  background: linear-gradient(125deg, #fcfcfa, #ededea);
+}
+
+.section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .4;
+  mix-blend-mode: multiply;
+  background: url('/art/wave.webp') center / cover;
+  pointer-events: none;
+}
+
+.window {
+  width: min(100%, 3 * var(--card-width) + 2 * var(--rail-gap));
+  margin-inline: auto;
+  padding-block: 2rem 1.5rem;
+  overflow: clip;
+  mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
+}
+
+.track {
+  width: var(--card-width);
+  display: grid;
+  margin-inline: auto;
+}
+
+.card {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  width: 100%;
+  min-width: 0;
+  height: var(--card-height);
+  padding: var(--inset);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 22px rgb(24 25 22 / 11%);
+  background: white;
+  touch-action: pan-y;
+  cursor: pointer;
+  user-select: none;
+}
+
+.card[data-center='true'] { cursor: grab; box-shadow: var(--shadow-card); }
+.card[aria-hidden='true'] { pointer-events: none; }
+.card:active { cursor: grabbing; }
+
+.cover {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  gap: .4rem;
+  padding: clamp(.8rem, 1.25vw, 1.125rem);
+  overflow: hidden;
+  border-radius: calc(var(--radius) - var(--inset) + 3px);
+  background: var(--color-ink);
+  color: white;
+  line-height: 1.08;
+  font-size: clamp(.875rem, 1.3vw, 1rem);
+  font-weight: 600;
+}
+
+.cover img, .cover::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover img {
+    transform-origin: 55% 34%;
+    transition: transform 1s ease-out;
+  }
+
+  .card[data-center='true'] .cover img {
+    transform: scale(1.1);
+    transition-duration: 4s;
+    @starting-style { transform: scale(1); }
+  }
+}
+
+.cover::after {
+  content: '';
+  background: linear-gradient(176deg, transparent 8%, rgb(13 14 11 / 9%) 33%, rgb(13 14 11 / 67%) 70%, rgb(13 14 11 / 89%) 96%);
+}
+
+.cover h3 { font-size: clamp(1.5rem, 2.72vw, 2.15rem); }
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  row-gap: clamp(.68rem, 1.17vw, 1rem);
+  padding-block: 1.25rem .75rem;
+  font-size: clamp(.75rem, 1.2vw, .9375rem);
+}
+
+.skills li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .35rem;
+  width: calc(100% / 3);
+  text-align: center;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.skills span {
+  display: grid;
+  place-items: center;
+  width: var(--logo-size);
+  height: var(--logo-size);
+}
+
+.skills img {
+  object-fit: contain;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  pointer-events: none;
+}
+
+@media (width < 48rem) {
+  .section {
+    --rail-gap: .25rem;
+    --card-width: min(78vw, 18.75rem);
+    --card-height: clamp(26rem, 59svh, 30rem);
+    --inset: .6rem;
+    --logo-size: 2.9rem;
+    --icon-size: 2.25rem;
+  }
+  .window { width: 100%; mask-image: none; padding-bottom: .75rem; }
+  .cover { padding: 1rem; font-size: .96rem; }
+  .cover h3 { font-size: clamp(1.7rem, 7.7vw, 2rem); }
+  .skills { row-gap: .9rem; font-size: clamp(.75rem, 3.3vw, .875rem); }
+}

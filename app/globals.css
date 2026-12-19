@@ -1,83 +1,86 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
-  /* Font families — names match what Google Fonts loads */
-  --font-fredericka: 'Fredericka the Great', Georgia, serif;
-  --font-libertinus: 'Cormorant Garamond', Georgia, serif;
-  --font-imfell: 'IM Fell Great Primer', Georgia, serif;
+  --color-ink: #181916;
+  --color-paper: #f7f7f4;
+  --color-graphite: #41433e;
+  --color-sun: #ffcf1d;
+  --shadow-card: 0 12px 36px rgb(24 25 22 / 13%), 0 2px 8px rgb(24 25 22 / 4%);
+  --shadow-control: 0 5px 16px rgb(24 25 22 / 12%);
+}
 
-  /* Custom box shadows matching Figma */
-  --shadow-card: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
-  --shadow-card-alt: 2px 4px 4px 0px rgba(0, 0, 0, 0.25);
+@theme inline {
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+:root {
+  --page-width: min(89vw, 112rem);
+  --header-height: clamp(4.25rem, min(6.3vw, 9.6svh), 5.25rem);
+  --hero-width: min(100%, 92.5rem, max(62rem, 152svh));
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
 }
 
 body {
-  background-color: #ffffff;
-  color: #000000;
-  overflow-x: hidden; /* prevent horizontal scroll from large cert cards */
+  overflow-x: clip;
+  background: var(--color-paper);
 }
 
-.responsive-carousel-card {
-  transform: scale(0.86);
-  transition: transform 300ms ease;
+::selection {
+  background: var(--color-sun);
+  color: var(--color-ink);
 }
 
-.responsive-carousel-card:first-child {
-  transform: scale(1);
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 5px white;
 }
 
-@supports (animation-timeline: view(inline)) {
-  .responsive-carousel-card {
-    animation: carousel-card-focus linear both;
-    animation-timeline: view(inline);
-    animation-range: cover 10% cover 90%;
+@layer components {
+  .page-width {
+    width: var(--page-width);
+    margin-inline: auto;
+  }
+
+  .section-title {
+    @apply font-display font-extrabold leading-none text-balance text-ink;
+    font-size: clamp(2.25rem, 4.2vw, 4rem);
+  }
+
+  .section-space {
+    padding-block: clamp(3.5rem, 7vw, 8rem);
+  }
+
+  .circle-control {
+    @apply inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white text-ink shadow-control transition-transform hover:-translate-y-0.5 active:translate-y-0.5 md:size-14 xl:size-15;
+  }
+
+  .circle-control.is-next {
+    @apply bg-ink text-sun;
+  }
+
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-graphite) white;
   }
 }
 
-@keyframes carousel-card-focus {
-  0%, 100% {
-    transform: scale(0.86);
-  }
-
-  45%, 55% {
-    transform: scale(1);
+@media (max-width: 47.999rem) {
+  :root {
+    --page-width: calc(100vw - 2.75rem);
+    --header-height: 4.25rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@layer utilities {
-  .text-shadow-heading {
-    text-shadow: 0px 4px 14px rgba(0, 0, 0, 0.25);
-  }
-  .custom-scrollbar::-webkit-scrollbar {
-    width: 4px;
-  }
-  .custom-scrollbar::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  .custom-scrollbar::-webkit-scrollbar-thumb {
-    background-color: rgba(0, 0, 0, 0.15);
-    border-radius: 10px;
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

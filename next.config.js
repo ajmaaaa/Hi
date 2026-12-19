@@ -8,8 +8,8 @@ const contentSecurityPolicy = [
   "frame-ancestors 'none'",
   "form-action 'self' https://mail.google.com",
   "img-src 'self' data: blob: https:",
-  "font-src 'self' https://fonts.gstatic.com",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
   `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ''}`,
   "connect-src 'self'",
   "upgrade-insecure-requests",
@@ -17,6 +17,7 @@ const contentSecurityPolicy = [
 
 const nextConfig = {
   reactStrictMode: true,
+  devIndicators: false,
   poweredByHeader: false,
   async redirects() {
     return [
@@ -32,7 +33,8 @@ const nextConfig = {
       {
         source: '/',
         headers: [
-          { key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' },
+          // Keep Cloudflare from injecting a third-party beacon into this self-only page.
+          { key: 'Cache-Control', value: 'public, no-transform, max-age=0, must-revalidate' },
         ],
       },
       {

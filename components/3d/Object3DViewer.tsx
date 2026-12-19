@@ -1,255 +1,99 @@
 'use client'
 
-import React, { useState, useEffect, useRef, useCallback } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useMedia } from '@/components/ui/useMedia'
+import Arrow from '@/components/ui/Arrow'
 import { FRAME_IMAGES } from './images'
 
-const TOTAL_FRAMES = FRAME_IMAGES.length
-const PIXELS_PER_FRAME = 7 // Adjust sensitivity: lower number = faster rotation on drag
-const DRAG_THRESHOLD = 8
+const LAST_FRAME = FRAME_IMAGES.length - 1
 
 export default function Object3DViewer() {
-  const [isDragging, setIsDragging] = useState(false)
-  const [isLoaded, setIsLoaded] = useState(false)
+  const compact = useMedia('(width < 48rem)')
+  const reduceMotion = useMedia('(prefers-reduced-motion: reduce)')
+  const initial = compact ? 50 : 28
+  const [turn, setTurn] = useState<number | null>(null)
+  const [offset, setOffset] = useState(0)
+  const manual = turn !== null
+  const frame = turn ?? Math.min(LAST_FRAME, initial + (reduceMotion ? 0 : offset))
+  const drag = useRef<{ x: number; frame: number; pointer: number } | null>(null)
 
-  const activeFrameRef = useRef<number>(0)
-  const targetFrameRef = useRef<number>(0)
-  const isDraggingRef = useRef(false)
-  const hasManualInteractionRef = useRef(false)
-  const dragStartXRef = useRef<number>(0)
-  const dragStartYRef = useRef<number>(0)
-  const dragStartFrameRef = useRef<number>(0)
-  const gestureAxisRef = useRef<'pending' | 'horizontal' | 'vertical' | null>(null)
-  const containerRef = useRef<HTMLDivElement>(null)
-  const canvasRef = useRef<HTMLCanvasElement>(null)
-  const imagesRef = useRef<HTMLImageElement[]>([])
-  const rafPendingRef = useRef<number | null>(null)
-  const loadFrameRef = useRef<(index: number) => void>(() => {})
-
-  // Draw a specific frame onto the HTML5 Canvas with aspect-ratio contain math
-  const drawFrame = useCallback((index: number) => {
-    const canvas = canvasRef.current
-    if (!canvas) return
-    const ctx = canvas.getContext('2d')
-    const img = imagesRef.current[index]
-    if (!ctx || !img || !img.complete || img.naturalWidth === 0) return
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
-    const displayWidth = canvas.clientWidth
-    const displayHeight = canvas.clientHeight
-
-    // Set actual canvas drawing surface dimensions to match physical display pixels
-    if (canvas.width !== displayWidth * dpr || canvas.height !== displayHeight * dpr) {
-      canvas.width = displayWidth * dpr
-      canvas.height = displayHeight * dpr
-    }
-
-    ctx.clearRect(0, 0, canvas.width, canvas.height)
-
-    // Aspect ratio contain calculation
-    const hRatio = canvas.width / img.naturalWidth
-    const vRatio = canvas.height / img.naturalHeight
-    const ratio = Math.min(hRatio, vRatio)
-
-    const drawWidth = img.naturalWidth * ratio
-    const drawHeight = img.naturalHeight * ratio
-    const offsetX = (canvas.width - drawWidth) / 2
-    const offsetY = (canvas.height - drawHeight) / 2
-
-    // Enable high quality image smoothing
-    ctx.imageSmoothingEnabled = true
-    ctx.imageSmoothingQuality = 'high'
-
-    ctx.drawImage(img, 0, 0, img.naturalWidth, img.naturalHeight, offsetX, offsetY, drawWidth, drawHeight)
-  }, [])
-
-  // Throttled RAF draw updates for 120 FPS performance
-  const updateFrameRAF = useCallback(
-    (newFrame: number) => {
-      targetFrameRef.current = newFrame
-      loadFrameRef.current(newFrame)
-      for (let offset = 1; offset <= 3; offset++) {
-        loadFrameRef.current(Math.max(0, newFrame - offset))
-        loadFrameRef.current(Math.min(TOTAL_FRAMES - 1, newFrame + offset))
-      }
-      if (rafPendingRef.current !== null) return
-
-      rafPendingRef.current = requestAnimationFrame(() => {
-        rafPendingRef.current = null
-        const target = targetFrameRef.current
-        if (target !== activeFrameRef.current) {
-          activeFrameRef.current = target
-          drawFrame(target)
-        }
-      })
-    },
-    [drawFrame]
-  )
-
-  // Load only the first frames up front; nearby frames are fetched on demand.
+  // A deliberate turn takes priority over the scroll gesture for the rest of the visit.
   useEffect(() => {
-    if (window.innerWidth < 1024) return
-
-    let cancelled = false
-    const loadFrame = (i: number) => {
-      if (i < 0 || i >= TOTAL_FRAMES || imagesRef.current[i]) return
-      const img = new window.Image()
-      img.decoding = 'async'
-      imagesRef.current[i] = img
-      img.src = FRAME_IMAGES[i].src
-      img.onload = () => {
-        if (cancelled) return
-        if (i === 0) {
-          setIsLoaded(true)
-          drawFrame(0)
-        }
-        if (targetFrameRef.current === i) {
-          drawFrame(i)
-        }
-      }
+    if (manual || reduceMotion) return
+    const hero = document.getElementById('hero')!
+    let pending = 0
+    function update() {
+      pending = 0
+      const progress = Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / (hero.offsetHeight * 0.6)))
+      setOffset(Math.round(progress * (LAST_FRAME - initial)))
     }
-
-    loadFrameRef.current = loadFrame
-    loadFrame(0)
-    const warmupTimer = window.setTimeout(() => {
-      for (let i = 1; i <= 8; i++) loadFrame(i)
-    }, 500)
-
+    function schedule() {
+      if (!pending) pending = requestAnimationFrame(update)
+    }
+    schedule()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
     return () => {
-      cancelled = true
-      window.clearTimeout(warmupTimer)
-      loadFrameRef.current = () => {}
-      if (rafPendingRef.current !== null) cancelAnimationFrame(rafPendingRef.current)
+      cancelAnimationFrame(pending)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
     }
-  }, [drawFrame])
-
-  // Handle window resize to re-render canvas cleanly
-  useEffect(() => {
-    const handleResize = () => {
-      drawFrame(activeFrameRef.current)
-    }
-    window.addEventListener('resize', handleResize)
-    return () => window.removeEventListener('resize', handleResize)
-  }, [drawFrame])
-
-  // Rotate through the frame sequence while scrolling from Hero to the end of About Me.
-  useEffect(() => {
-    const updateFromScroll = () => {
-      if (isDraggingRef.current || hasManualInteractionRef.current || !isLoaded) return
-
-      const hero = document.getElementById('hero')
-      const about = document.getElementById('about')
-      if (!hero || !about) return
-
-      const start = hero.offsetTop
-      const fullRangeEnd = about.offsetTop + about.offsetHeight
-      const end = start + (fullRangeEnd - start) / 5
-      const progress = Math.max(0, Math.min(1, (window.scrollY - start) / Math.max(1, end - start)))
-      updateFrameRAF(Math.round(progress * (TOTAL_FRAMES - 1)))
-    }
-
-    updateFromScroll()
-    window.addEventListener('scroll', updateFromScroll, { passive: true })
-    window.addEventListener('resize', updateFromScroll)
-    return () => {
-      window.removeEventListener('scroll', updateFromScroll)
-      window.removeEventListener('resize', updateFromScroll)
-    }
-  }, [isLoaded, updateFrameRAF])
-
-  // Drag handlers
-  const handlePointerDown = useCallback(
-    (e: React.PointerEvent<HTMLDivElement>) => {
-      if (window.innerWidth < 1024) return
-      dragStartXRef.current = e.clientX
-      dragStartYRef.current = e.clientY
-      dragStartFrameRef.current = activeFrameRef.current
-      gestureAxisRef.current = 'pending'
-    },
-    []
-  )
-
-  const handlePointerMove = useCallback(
-    (e: React.PointerEvent<HTMLDivElement>) => {
-      if (window.innerWidth < 1024) return
-      const deltaX = e.clientX - dragStartXRef.current
-      const deltaY = e.clientY - dragStartYRef.current
-
-      if (gestureAxisRef.current === 'pending') {
-        if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < DRAG_THRESHOLD) return
-        if (Math.abs(deltaY) >= Math.abs(deltaX)) {
-          gestureAxisRef.current = 'vertical'
-          return
-        }
-
-        gestureAxisRef.current = 'horizontal'
-        isDraggingRef.current = true
-        hasManualInteractionRef.current = true
-        setIsDragging(true)
-        containerRef.current?.setPointerCapture(e.pointerId)
-      }
-
-      if (gestureAxisRef.current !== 'horizontal') return
-      e.preventDefault()
-      const frameOffset = Math.round(deltaX / PIXELS_PER_FRAME)
-      // Inverted direction: + frameOffset so dragging right advances frames in the natural direction
-      const rawFrame = dragStartFrameRef.current + frameOffset
-      // Clamp frame between 0 and TOTAL_FRAMES - 1 (no 360 loop)
-      const nextFrame = Math.max(0, Math.min(TOTAL_FRAMES - 1, rawFrame))
-      updateFrameRAF(nextFrame)
-    },
-    [updateFrameRAF]
-  )
-
-  const handlePointerUp = useCallback(
-    (e: React.PointerEvent<HTMLDivElement>) => {
-      isDraggingRef.current = false
-      gestureAxisRef.current = null
-      if (isDraggingRef.current || isDragging) {
-        setIsDragging(false)
-        if (containerRef.current) {
-          try {
-            containerRef.current.releasePointerCapture(e.pointerId)
-          } catch {
-            // Safe fallback if pointer capture was lost
-          }
-        }
-      }
-    },
-    [isDragging]
-  )
+  }, [manual, reduceMotion, initial])
 
   return (
     <div
-      ref={containerRef}
-      className={`relative h-[360px] w-full max-w-[1020px] sm:h-[520px] lg:h-[820px] flex items-center justify-center select-none touch-auto lg:touch-pan-y ${
-        isDragging ? 'cursor-grabbing' : 'cursor-grab'
-      }`}
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerUp}
-      onPointerCancel={handlePointerUp}
+      role="slider"
+      tabIndex={0}
+      aria-label="Rotate Meyky’s portrait"
+      aria-valuemin={1}
+      aria-valuemax={FRAME_IMAGES.length}
+      aria-valuenow={frame + 1}
+      className="absolute inset-0 cursor-grab touch-pan-y select-none active:cursor-grabbing focus-visible:-outline-offset-8"
+      onPointerDown={(event) => {
+        if (!event.isPrimary || event.button !== 0) return
+        drag.current = { x: event.clientX, frame, pointer: event.pointerId }
+        event.currentTarget.setPointerCapture(event.pointerId)
+      }}
+      onPointerMove={(event) => {
+        const start = drag.current
+        if (start?.pointer !== event.pointerId) return
+        const delta = event.clientX - start.x
+        if (!manual && Math.abs(delta) < 8) return
+        const next = start.frame + Math.round(delta / (compact ? 5 : 7))
+        setTurn(Math.max(0, Math.min(next, LAST_FRAME)))
+      }}
+      onLostPointerCapture={() => { drag.current = null }}
+      onKeyDown={(event) => {
+        let next: number
+        switch (event.key) {
+          case 'ArrowLeft': case 'ArrowDown': next = frame - 1; break
+          case 'ArrowRight': case 'ArrowUp': next = frame + 1; break
+          case 'Home': next = 0; break
+          case 'End': next = LAST_FRAME; break
+          default: return
+        }
+        event.preventDefault()
+        setTurn(Math.max(0, Math.min(next, LAST_FRAME)))
+      }}
     >
-      {/* High-performance HTML5 Canvas: 0ms texture eviction, 100% flicker-free 120 FPS GPU rendering */}
-      <div
-        data-native-frame-viewer
-        data-frame-urls={JSON.stringify(FRAME_IMAGES.map((frame) => frame.src))}
-        className="h-full w-full touch-pan-y lg:hidden"
-        aria-label="Swipe character horizontally to change frames"
-      >
+      <picture>
+        {!manual && frame === initial && <source media="(width < 48rem)" srcSet={FRAME_IMAGES[50].src} />}
         <img
-          data-frame-image
-          src={FRAME_IMAGES[0].src}
-          alt="Meyky character illustration"
+          src={FRAME_IMAGES[frame].src}
+          width="768"
+          height="1024"
+          alt="Line portrait of Meyky Ajmariadi"
+          fetchPriority="high"
           draggable={false}
-          className="h-full w-full translate-y-10 object-contain sm:translate-y-6"
+          className="pointer-events-none"
         />
-      </div>
-      <img
-        src={FRAME_IMAGES[0].src}
-        alt="Meyky character illustration"
-        className={`absolute inset-0 hidden h-full w-full object-contain transition-opacity lg:block ${isLoaded ? 'opacity-0' : 'opacity-100'}`}
-      />
-      <canvas ref={canvasRef} className={`hidden w-full h-full object-contain pointer-events-none select-none transition-opacity lg:block ${isLoaded ? 'opacity-100' : 'opacity-0'}`} />
+      </picture>
+      {!manual && (
+        <span aria-hidden="true" className="pointer-events-none absolute top-[16%] right-[8%] hidden flex-col items-center gap-1 text-[clamp(.8rem,1.04vw,1.2rem)] font-semibold md:flex">
+          <Arrow direction="drag" className="size-7" />
+          Drag to rotate
+        </span>
+      )}
     </div>
   )
 }
