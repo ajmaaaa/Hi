@@ -33,8 +33,8 @@ const categories = [
   {
     id: 'mobile',
     title: 'App Dev',
-    subtitle: 'Mobile platforms',
-    skills: ['React Native', 'Flutter', 'Expo', 'Android', 'Unity'],
+    subtitle: 'Mobile & desktop',
+    skills: ['React Native', 'Flutter', 'Expo', 'Android', 'Unity', 'Rust'],
   },
 ]
 

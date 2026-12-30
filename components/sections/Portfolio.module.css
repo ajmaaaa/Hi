@@ -297,69 +297,70 @@
   background: #fff9e9 url('/projects/aerocity/chart.svg') center / 100% 100% no-repeat;
   clip-path: polygon(0 0, 99% 0, 89% 100%, 0 100%);
 }
-.cityScene {
-  position: absolute;
-  inset: 0;
-  cursor: zoom-in;
-  pointer-events: auto;
-}
+.cityScene, .screenshot { cursor: default; pointer-events: auto; }
+.cityScene { position: absolute; inset: 0; }
 .cityScene img { width: 100%; height: 100%; object-fit: cover; }
-.timeSwitch, .cityScene svg {
+.screenshot img { width: 100%; height: auto; }
+.timeSwitch {
   position: absolute;
   display: flex;
   align-items: center;
   justify-content: center;
   right: 1.6cqw;
+  bottom: 1.6cqw;
   background: #fffaf0;
   border-radius: .9em;
   color: #133e36;
   box-shadow: 0 2px 0 #153c3599, 0 .4em 1em #10282342;
-}
-.cityScene svg { top: 1.6cqw; width: 2.6rem; height: 2.6rem; padding: .7rem; }
-.timeSwitch {
-  bottom: 1.6cqw;
   gap: .65em;
   padding: .8em 1.08em;
+  min-height: 44px;
   font-size: clamp(.875rem, 1.3cqw, 1rem);
   font-weight: 700;
   cursor: pointer;
   pointer-events: auto;
 }
 .timeSwitch svg { width: 1.32em; height: 1.32em; }
-.timeSwitch:is(:focus-visible, :hover), .cityScene:is(:focus-visible, :hover) svg { background: #ffca60; }
-
-.screenshot {
-  display: block;
-  position: relative;
-  isolation: isolate;
-  pointer-events: auto;
-  cursor: zoom-in;
-  border-radius: 1rem;
-}
-.screenshot img {
-  width: 100%;
-  height: auto;
-  transition: transform 280ms ease;
-}
-.screenshot span {
+.timeSwitch:is(:focus-visible, :hover) { background: #ffca60; }
+.player {
   position: absolute;
-  top: calc(100% + 1.4cqw);
-  right: 0;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #101715;
+  pointer-events: auto;
+}
+.previewActions {
   display: flex;
+  flex-wrap: wrap;
+  gap: .625rem;
+  width: 100%;
+  margin-top: auto;
+}
+.aerocity .previewActions :is(button, a) {
+  display: inline-flex;
   align-items: center;
-  gap: .5em;
-  padding: .6em .85em;
-  border-radius: .7em;
-  background: white;
-  color: var(--color-ink);
-  box-shadow: 0 .25rem .75rem #0d241618;
-  font-weight: 650;
-  font-size: clamp(.8rem, 1.25cqw, .95rem);
+  justify-content: center;
+  gap: .45em;
+  min-height: 2.875rem;
+  padding: .75em .95em;
+  border-radius: .8em;
+  font-size: clamp(.875rem, 1.4cqw, 1rem);
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
 }
-.screenshot:is(:hover, :focus-visible) span { text-decoration: underline; text-underline-offset: .2em; }
-@media (prefers-reduced-motion: no-preference) {
-  .screenshot:is(:hover, :focus-visible) img { transform: translateY(-.35rem); }
+.previewActions svg { width: 1.25em; height: 1.25em; }
+.previewActions button {
+  color: #102f29;
+  background: #ffca60;
+  box-shadow: var(--shadow-control);
 }
+.previewActions button:is(:hover, :focus-visible) { background: #ffb830; }
+.previewActions :is(button, a):focus-visible { outline: 3px solid #133e36; outline-offset: 3px; }
 
 .flipbook {
   grid-template-columns: minmax(0, 60fr) minmax(0, 34fr);
@@ -506,7 +507,6 @@
   .card .copy { grid-area: 2 / 1; display: flex; height: 100%; padding: 5cqw 6cqw 6cqw; gap: 1rem; }
   .tourism::before { inset: -45cqw -18cqw auto; height: 90cqw; }
   .tourism .art { display: grid; align-items: center; padding: 1cqw 6cqw 0; }
-  .screenshot span { top: auto; bottom: -2.5cqw; right: -1cqw; font-size: .75rem; }
   .identity { gap: 3cqw; }
   .identity img { width: 12cqw; }
   .identity p, .flipbook .identity p { margin-bottom: 0; font-size: .85rem; }
@@ -532,7 +532,8 @@
   .scretor .identity h3 span { display: inline; }
   .aerocity .art::after { content: none; }
   .cityScene img { object-position: 50% 70%; }
-  .cityScene svg { top: 3cqw; right: 3cqw; }
+  .aerocity .art { min-height: 200px; }
+  .aerocity .previewActions :is(button, a) { flex: 1; padding-inline: .55em; }
   .timeSwitch { bottom: 3cqw; right: 3cqw; }
   .flipbook::before { inset: -10cqw 0 auto; height: 74cqw; transform: scaleY(-1); }
   .book { width: 80%; perspective: 240cqw; }

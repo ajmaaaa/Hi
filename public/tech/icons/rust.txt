@@ -1,0 +1,5 @@
+Rust programming language logo © The Rust Foundation
+Source: https://rust-lang.org/logos/rust-logo-blk.svg
+Artwork license: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Trademark policy: https://rustfoundation.org/policy/rust-trademark-policy/
+The original design is unchanged. Transparent margins were trimmed and the SVG was resized and converted to lossless WebP for this portfolio. No affiliation or endorsement is implied.

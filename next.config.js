@@ -6,6 +6,7 @@ const contentSecurityPolicy = [
   "base-uri 'self'",
   "object-src 'none'",
   "frame-ancestors 'none'",
+  "frame-src 'self' https://www.youtube-nocookie.com",
   "form-action 'self' https://mail.google.com",
   "img-src 'self' data: blob: https:",
   "font-src 'self'",

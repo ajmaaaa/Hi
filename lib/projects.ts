@@ -1,3 +1,8 @@
+// Enable the public link only after the custom domain has passed its live checks.
+const tourismUrl = process.env.NEXT_PUBLIC_TOURISM_LIVE === '1'
+  ? 'https://penyengat.meykyajmariadi.xyz/'
+  : process.env.NODE_ENV === 'development' ? 'http://127.0.0.1:8787/' : null
+
 export const projects = [
   {
     id: 'nalara',
@@ -40,8 +45,8 @@ export const projects = [
       height: 1080,
       alt: 'Explore Penyengat with an interactive island map and suggested destinations',
     },
-    url: 'https://github.com/ajmaaaa/smart-tourism-lbs',
-    action: 'View on GitHub',
+    url: tourismUrl,
+    action: 'Open Smart Tourism',
   },
   {
     id: 'aerocity',

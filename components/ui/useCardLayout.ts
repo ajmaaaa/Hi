@@ -194,8 +194,8 @@ export function useCardLayout<T extends HTMLElement = HTMLDivElement>(layout: La
       const control = (event.target as Element).closest('a, button')
       if (control && control !== event.currentTarget && event.pointerType !== 'touch') return
       down.current = { x: event.clientX, y: event.clientY, id: event.pointerId }
-      // Capture on nested controls so a tap still activates them and a swipe moves the deck.
-      const target = control ?? event.currentTarget
+      // Keep clicks on controls and static previews while allowing swipes to bubble to the deck.
+      const target = control ?? (event.target as Element).closest('[data-card-static]') ?? event.currentTarget
       target.setPointerCapture(event.pointerId)
     },
     onPointerUp(event: PointerEvent<HTMLElement>) {

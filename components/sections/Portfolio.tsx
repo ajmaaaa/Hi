@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, type CSSProperties } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import Arrow from '@/components/ui/Arrow'
 import Button from '@/components/ui/Button'
 import type { CardLayout } from '@/components/ui/useCardLayout'
@@ -48,19 +48,31 @@ function FlipbookPreview() {
   )
 }
 
-function CityPreview() {
+const aeroCityVideo = 'nKFNbxJKAs8'
+
+function CityPreview({ watching }: { watching: boolean }) {
   const [night, setNight] = useState(false)
   const image = `/projects/aerocity/${night ? 'night' : 'day'}.webp`
 
+  if (watching) {
+    return (
+      <iframe
+        className={styles.player}
+        title="AeroCity Pathfinding video preview"
+        src={`https://www.youtube-nocookie.com/embed/${aeroCityVideo}?autoplay=1&playsinline=1&rel=0`}
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allowFullScreen
+      />
+    )
+  }
+
   return (
     <>
-      <a className={styles.cityScene} href={image} target="_blank" rel="noopener noreferrer" aria-label="Enlarge the AeroCity harbor">
+      <div className={styles.cityScene} data-card-static>
         <img src={image} width="1600" height="1440" loading="lazy" draggable={false}
           alt={`AeroCity’s port, rail line and city center ${night ? 'at night' : 'in daylight'}`} />
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-          <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" />
-        </svg>
-      </a>
+      </div>
       <button type="button" className={styles.timeSwitch} onClick={() => setNight(value => !value)}>
         <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none">
           {night ? (
@@ -76,24 +88,12 @@ function CityPreview() {
   )
 }
 
-function ProjectPreview({ project }: { project: Project }) {
+function ProjectPreview({ project, watching }: { project: Project; watching: boolean }) {
   if ('screenshot' in project) {
     return (
-      <a
-        className={styles.screenshot}
-        href={project.screenshot.src}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Enlarge ${project.title} screenshot`}
-      >
+      <div className={styles.screenshot} data-card-static>
         <img {...project.screenshot} loading="lazy" draggable={false} />
-        <span>
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" className="size-[1.15em]">
-            <path d="M3 9V4a1 1 0 0 1 1-1h5m6 0h5a1 1 0 0 1 1 1v5m0 6v5a1 1 0 0 1-1 1h-5m-6 0H4a1 1 0 0 1-1-1v-5" />
-          </svg>
-          View screenshot
-        </span>
-      </a>
+      </div>
     )
   }
   switch (project.id) {
@@ -127,16 +127,25 @@ function ProjectPreview({ project }: { project: Project }) {
         </div>
       )
     case 'aerocity':
-      return <CityPreview />
+      return <CityPreview watching={watching} />
     case 'flipbook':
       return <FlipbookPreview />
   }
 }
 
-function ProjectDetails({ project }: { project: Project }) {
+function ProjectDetails({ project, active }: { project: Project; active: boolean }) {
+  const [watching, setWatching] = useState(false)
+
+  // The deck keeps inactive cards mounted. Never resume a previous playback on return.
+  useEffect(() => {
+    if (!active) setWatching(false)
+  }, [active])
+
   return (
     <>
-      <div className={styles.art}><ProjectPreview project={project} /></div>
+      <div className={styles.art} id={`${project.id}-preview`}>
+        <ProjectPreview project={project} watching={active && watching} />
+      </div>
       <div className={styles.copy}>
         <div className={styles.identity}>
           <div>
@@ -154,7 +163,26 @@ function ProjectDetails({ project }: { project: Project }) {
           <ul>
             {project.tags.map(tag => <li key={tag}>{tag}</li>)}
           </ul>
-          <Button href={project.url}>{project.action}</Button>
+          {project.id === 'aerocity' ? (
+            <div className={styles.previewActions}>
+              <button
+                type="button"
+                aria-expanded={watching}
+                aria-controls="aerocity-preview"
+                onClick={() => setWatching(value => !value)}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  {watching
+                    ? <path d="M6 6l12 12M6 18 18 6" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+                    : <path d="M6 4a1 1 0 0 1 1.5-.86l13 8a1 1 0 0 1 0 1.72l-13 8A1 1 0 0 1 6 20Z" fill="currentColor" />}
+                </svg>
+                {watching ? 'Close preview' : 'Watch preview'}
+              </button>
+              {watching
+                ? <Button href={`https://youtu.be/${aeroCityVideo}`}>Open on YouTube</Button>
+                : <Button href={project.url}>{project.action}</Button>}
+            </div>
+          ) : project.url && <Button href={project.url}>{project.action}</Button>}
         </div>
       </div>
     </>
@@ -183,7 +211,7 @@ export default function Portfolio({ deck }: { deck: CardLayout }) {
         className={styles.deck}
         {...deck.gestures}
         onClick={event => {
-          if (!(event.target as Element).closest('a, button')) deck.move(1)
+          if (!(event.target as Element).closest('a, button, [data-card-static]')) deck.move(1)
         }}
       >
         {projects.map((project, index) => (
@@ -194,7 +222,7 @@ export default function Portfolio({ deck }: { deck: CardLayout }) {
             inert={deck.index !== index}
             aria-hidden={deck.index !== index}
           >
-            <ProjectDetails project={project} />
+            <ProjectDetails project={project} active={deck.index === index} />
           </article>
         ))}
       </div>
